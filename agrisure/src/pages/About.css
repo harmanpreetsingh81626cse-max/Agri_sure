@@ -1,0 +1,143 @@
+.about-page {
+  background: #fafcf9;
+  min-height: 100vh;
+}
+
+.about-hero {
+  padding: 80px 8%;
+  text-align: center;
+  background: #edf7ed;
+}
+
+.about-hero h1 {
+  font-size: 44px;
+  color: #1b5e20;
+  margin-bottom: 15px;
+}
+
+.about-hero p {
+  color: #607060;
+  font-size: 17px;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+  padding: 75px 8%;
+}
+
+.about-introduction span {
+  color: #388e3c;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.about-introduction h2 {
+  color: #245c2a;
+  font-size: 32px;
+  margin: 15px 0;
+  line-height: 1.3;
+}
+
+.about-introduction p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.about-mission {
+  background: #245c2a;
+  color: white;
+  text-align: center;
+  padding: 65px 10%;
+}
+
+.about-mission h2 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.about-mission p {
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.8;
+  color: #e0eee0;
+}
+
+.about-values {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.about-values > h2 {
+  color: #245c2a;
+  font-size: 32px;
+  margin-bottom: 35px;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.about-value-card {
+  background: white;
+  padding: 30px 20px;
+  border: 1px solid #e5e9e5;
+  border-radius: 12px;
+}
+
+.about-value-card svg {
+  color: #388e3c;
+  margin-bottom: 15px;
+}
+
+.about-value-card h3 {
+  color: #245c2a;
+  margin-bottom: 10px;
+}
+
+.about-value-card p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .about-values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 34px;
+  }
+
+  .about-introduction h2 {
+    font-size: 27px;
+  }
+}

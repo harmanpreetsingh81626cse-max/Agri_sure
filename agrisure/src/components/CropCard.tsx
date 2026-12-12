@@ -1,50 +1,59 @@
-import { ArrowRight, Bug, Leaf } from "lucide-react";
 import { Link } from "react-router-dom";
-import BookmarkButton from "./BookmarkButton";
-
+import { ArrowRight, Sprout } from "lucide-react";
+import type { Crop } from "../types/crop";
+import "./CropCard.css"
 interface CropCardProps {
-  id: string;
-  name: string;
-  description: string;
-  image: string;
-  varietyCount?: number;
-  diseaseCount?: number;
+  crop: Crop;
 }
 
-function CropCard({
-  id,
-  name,
-  description,
-  image,
-  varietyCount,
-  diseaseCount,
-}: CropCardProps) {
+const CropCard = ({ crop }: CropCardProps) => {
   return (
-    <article className="crop-card">
-      <div className="card-image-box">
-        <img src={image} alt={name} className="card-image" />
-        <BookmarkButton cropId={id} cropName={name} />
+    <div className="crop-card">
+
+      <div className="crop-card-image">
+        <img src={crop.image} alt={crop.name} />
+
+        <span className="crop-season">
+          {crop.season}
+        </span>
       </div>
 
-      <div className="card-body">
-        <h3>{name}</h3>
-        <p className="card-text">{description}</p>
+      <div className="crop-card-content">
 
-        <div className="card-stats">
-          {varietyCount !== undefined && (
-            <span><Leaf size={15} /> {varietyCount} Varieties</span>
-          )}
-          {diseaseCount !== undefined && (
-            <span><Bug size={15} /> {diseaseCount} Diseases</span>
-          )}
+        <span className="crop-category">
+          {crop.category}
+        </span>
+
+        <h3>{crop.name}</h3>
+
+        <p className="crop-scientific-name">
+          {crop.scientificName}
+        </p>
+
+        <p className="crop-description">
+          {crop.description}
+        </p>
+
+        <div className="crop-card-footer">
+
+          <span className="crop-varieties">
+            <Sprout size={16} />
+            {crop.varieties} Varieties
+          </span>
+
+          <Link
+            to={`/crops/${crop.id}`}
+            className="crop-card-link"
+          >
+            Explore
+            <ArrowRight size={17} />
+          </Link>
+
         </div>
 
-        <Link to={`/crops/${id}`} className="card-link">
-          Explore crop <ArrowRight size={16} />
-        </Link>
       </div>
-    </article>
+    </div>
   );
-}
+};
 
 export default CropCard;

@@ -1,49 +1,48 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, Leaf } from "lucide-react";
+import type { Fertilizer } from "../types/fertilizers";
 
 interface FertilizerCardProps {
-  id: string;
-  name: string;
-  image: string;
-  type: string;
-  nutrients: string;
-  description: string;
+  fertilizer: Fertilizer;
 }
 
-function FertilizerCard({
-  id,
-  name,
-  image,
-  type,
-  nutrients,
-  description
-}: FertilizerCardProps) {
+const FertilizerCard = ({ fertilizer }: FertilizerCardProps) => {
   return (
-    <article className="fertilizer-card">
+    <div className="fertilizer-card">
 
       <div className="fertilizer-card-image">
-        <img src={image} alt={name} />
+        <img src={fertilizer.image} alt={fertilizer.name} />
+
+        <span className="fertilizer-type">
+          {fertilizer.type}
+        </span>
       </div>
 
       <div className="fertilizer-card-content">
 
-        <span className="card-label">{type}</span>
+        <h3>{fertilizer.name}</h3>
 
-        <h3>{name}</h3>
+        <p>{fertilizer.description}</p>
 
-        <p>
-          <strong>Nutrients:</strong> {nutrients}
-        </p>
+        <div className="fertilizer-nutrients">
+          <Leaf size={16} />
 
-        <p>{description}</p>
+          {fertilizer.nutrients.map((nutrient) => (
+            <span key={nutrient}>{nutrient}</span>
+          ))}
+        </div>
 
-        <Link to={`/fertilizers/${id}`}>
-          View Fertilizer →
+        <Link
+          to={`/fertilizers/${fertilizer.id}`}
+          className="fertilizer-card-link"
+        >
+          Explore Fertilizer
+          <ArrowRight size={17} />
         </Link>
 
       </div>
-
-    </article>
+    </div>
   );
-}
+};
 
 export default FertilizerCard;

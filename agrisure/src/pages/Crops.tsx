@@ -1,115 +1,99 @@
-import { useEffect, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { useState } from "react";
+import { Search } from "lucide-react";
+
+import { crops } from "../data/crops";
 import CropCard from "../components/CropCard";
-import Loading from "../components/Loading";
-import Button from "../components/Button";
-import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { fetchCrops } from "../store/cropsSlice";
 
-function Crops() {
-  const dispatch = useAppDispatch();
-  const { items: crops, status, error } = useAppSelector((state) => state.crops);
+import "./Crop.css";
 
+const Crops = () => {
   const [search, setSearch] = useState("");
-  const [selectedSoil, setSelectedSoil] = useState("All");
-
-  useEffect(() => {
-    if (status === "idle") {
-      dispatch(fetchCrops());
-    }
-  }, [dispatch, status]);
-
-  const soils = ["All", ...new Set(crops.flatMap((crop) => crop.suitableSoils))];
+  const [category, setCategory] = useState("All");
+  const [season, setSeason] = useState("All");
 
   const filteredCrops = crops.filter((crop) => {
     const matchesSearch = crop.name
       .toLowerCase()
-      .includes(search.trim().toLowerCase());
-    const matchesSoil =
-      selectedSoil === "All" || crop.suitableSoils.includes(selectedSoil);
+      .includes(search.toLowerCase());
 
-    return matchesSearch && matchesSoil;
+    const matchesCategory =
+      category === "All" || crop.category === category;
+
+    const matchesSeason =
+      season === "All" || crop.season === season;
+
+    return matchesSearch && matchesCategory && matchesSeason;
   });
 
   return (
-    <main className="page">
-      <section className="page-header">
-        <span className="tag">Agricultural Database</span>
+    <div className="crops-page">
+
+      <section className="crops-hero">
         <h1>Explore Crops</h1>
+
         <p>
-          Find crops, their varieties, soil needs, weather conditions and
-          common diseases.
+          Discover agricultural crops, their varieties,
+          growing conditions and cultivation information.
         </p>
       </section>
 
-      <section className="filters">
-        <div className="search-box">
-          <Search size={18} />
-          <input
-            type="text"
-            placeholder="Search for a crop..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            aria-label="Search crops"
-          />
-        </div>
+      <section className="crops-container">
 
-        <div className="select-wrap">
+        <div className="crops-toolbar">
+
+          <div className="crop-search">
+            <Search size={20} />
+
+            <input
+              type="text"
+              placeholder="Search crops..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
           <select
-            value={selectedSoil}
-            onChange={(e) => setSelectedSoil(e.target.value)}
-            aria-label="Filter by soil"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
           >
-            {soils.map((soil) => (
-              <option key={soil} value={soil}>
-                {soil === "All" ? "All soils" : soil}
-              </option>
-            ))}
+            <option value="All">All Categories</option>
+            <option value="Cereals">Cereals</option>
+            <option value="Pulses">Pulses</option>
+            <option value="Oilseeds">Oilseeds</option>
+            <option value="Cash Crops">Cash Crops</option>
           </select>
-          <ChevronDown size={18} />
+
+          <select
+            value={season}
+            onChange={(e) => setSeason(e.target.value)}
+          >
+            <option value="All">All Seasons</option>
+            <option value="Kharif">Kharif</option>
+            <option value="Rabi">Rabi</option>
+            <option value="Zaid">Zaid</option>
+          </select>
+
         </div>
-      </section>
 
-      {status === "loading" && <Loading />}
-
-      {status === "failed" && (
-        <div className="empty-state" role="alert">
-          <h2>Couldn't load crops</h2>
-          <p>{error}</p>
-          <Button onClick={() => dispatch(fetchCrops())}>Try again</Button>
+        <div className="crops-results">
+          <p>{filteredCrops.length} crops found</p>
         </div>
-      )}
 
-      {status === "succeeded" && (
-        <>
-          <p className="result-count">
-            Showing <strong>{filteredCrops.length}</strong> crops
-          </p>
+        <div className="crops-grid">
 
           {filteredCrops.length > 0 ? (
-            <section className="crop-grid">
-              {filteredCrops.map((crop) => (
-                <CropCard
-                  key={crop.id}
-                  id={crop.id}
-                  name={crop.name}
-                  description={crop.description}
-                  image={crop.image}
-                  varietyCount={crop.varieties.length}
-                  diseaseCount={crop.diseases.length}
-                />
-              ))}
-            </section>
+            filteredCrops.map((crop) => (
+              <CropCard key={crop.id} crop={crop} />
+            ))
           ) : (
-            <div className="empty-state">
-              <h2>No crops found</h2>
-              <p>Try another search or soil type.</p>
-            </div>
+            <p>No crops found.</p>
           )}
-        </>
-      )}
-    </main>
+
+        </div>
+
+      </section>
+    </div>
   );
-}
+};
 
 export default Crops;

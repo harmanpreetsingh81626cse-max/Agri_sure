@@ -1,76 +1,95 @@
-import { ArrowRight, CheckCircle2, Lightbulb, Sprout, Target } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Sprout, BookOpen, ShieldCheck, Users } from "lucide-react";
 
-const cards = [
-  {
-    icon: Target,
-    title: "Our Purpose",
-    text: "Agriculture involves many decisions. Agrisure makes basic agricultural information easier to explore and understand.",
-  },
-  {
-    icon: Sprout,
-    title: "What We Provide",
-    text: "Explore crops, varieties, suitable soil, weather conditions, sowing periods, diseases and fertilizers.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Built for Learning",
-    text: "Agrisure is also a practical demonstration of modern frontend development using React, TypeScript, CSS and responsive design.",
-  },
-];
+import "./About.css";
 
-const points = [
-  "Explore crops and varieties",
-  "Match crops with soil",
-  "Check the sowing calendar",
-  "Learn about crop diseases",
-  "Understand nutrient support",
-];
-
-function About() {
+const About = () => {
   return (
-    <main className="page">
-      <section className="page-header">
-        <span className="tag">About Agrisure</span>
-        <h1>Making agricultural information simpler</h1>
+    <div className="about-page">
+
+      <section className="about-hero">
+        <h1>About Agrisure</h1>
+
         <p>
-          Agrisure brings useful crop, soil, variety, calendar, disease and
-          nutrient information together in one platform.
+          Growing agricultural knowledge for a smarter
+          and more sustainable farming future.
         </p>
       </section>
 
-      <section className="feature-grid">
-        {cards.map((item) => (
-          <div className="feature-card about-card" key={item.title}>
-            <div className="feature-icon">
-              <item.icon size={24} />
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </div>
-        ))}
-      </section>
+      <section className="about-content">
 
-      <section className="about-panel">
-        <div>
-          <span className="tag">Agrisure</span>
-          <h2>Simple information. Smarter exploration.</h2>
-          <Link to="/crops" className="btn btn-green">
-            Start exploring <ArrowRight size={16} />
-          </Link>
+        <div className="about-introduction">
+          <span>WHO WE ARE</span>
+
+          <h2>Knowledge is the foundation of better farming.</h2>
+
+          <p>
+            Agrisure is an agricultural knowledge platform designed
+            to make useful farming information easier to discover
+            and understand.
+          </p>
+
+          <p>
+            From crop varieties and soil requirements to fertilizers,
+            plant diseases and crop protection, our goal is to organize
+            agricultural information in one accessible place.
+          </p>
         </div>
 
-        <ul className="check-list">
-          {points.map((point) => (
-            <li key={point}>
-              <CheckCircle2 size={20} />
-              {point}
-            </li>
-          ))}
-        </ul>
+        <div className="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef"
+            alt="Agricultural farmland"
+          />
+        </div>
+
       </section>
-    </main>
+
+      <section className="about-mission">
+        <h2>Our Mission</h2>
+
+        <p>
+          To make agricultural knowledge accessible, organized
+          and understandable so that people can make more
+          informed farming decisions.
+        </p>
+      </section>
+
+      <section className="about-values">
+
+        <h2>What Agrisure Offers</h2>
+
+        <div className="about-values-grid">
+
+          <div className="about-value-card">
+            <Sprout size={32} />
+            <h3>Crop Knowledge</h3>
+            <p>Explore crops, varieties and growing requirements.</p>
+          </div>
+
+          <div className="about-value-card">
+            <BookOpen size={32} />
+            <h3>Learning Resources</h3>
+            <p>Understand fertilizers, soils and plant diseases.</p>
+          </div>
+
+          <div className="about-value-card">
+            <ShieldCheck size={32} />
+            <h3>Crop Protection</h3>
+            <p>Learn about pesticides and responsible crop protection.</p>
+          </div>
+
+          <div className="about-value-card">
+            <Users size={32} />
+            <h3>Accessible Information</h3>
+            <p>Find organized agricultural information in one place.</p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
   );
-}
+};
 
 export default About;

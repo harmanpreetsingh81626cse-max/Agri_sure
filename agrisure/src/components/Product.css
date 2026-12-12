@@ -1,0 +1,135 @@
+.product-card {
+  background: white;
+  border: 1px solid #e5e9e5;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+
+/* Image */
+
+.product-card-image {
+  height: 210px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.05);
+}
+
+/* Category Badge */
+
+.product-category {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #e8f5e9;
+  color: #25632b;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Content */
+
+.product-card-content {
+  padding: 20px;
+}
+
+.product-card-content h3 {
+  color: #245c2a;
+  font-size: 21px;
+  margin-bottom: 6px;
+}
+
+.product-brand {
+  display: inline-block;
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.product-ingredient {
+  color: #638064;
+  font-size: 13px;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.product-description {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 65px;
+}
+
+/* Target and crop information */
+
+.product-targets,
+.product-crops {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 17px;
+  color: #438348;
+}
+
+.product-targets svg,
+.product-crops svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.product-targets strong,
+.product-crops strong {
+  font-size: 13px;
+  color: #386b35;
+}
+
+.product-targets p,
+.product-crops p {
+  color: #777;
+  font-size: 13px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+/* Details Link */
+
+.product-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #2e7d32;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+  margin-top: 20px;
+  transition: 0.2s ease;
+}
+
+.product-card-link:hover {
+  color: #1b5e20;
+}
+
+@media (max-width: 600px) {
+  .product-card-image {
+    height: 190px;
+  }
+}
