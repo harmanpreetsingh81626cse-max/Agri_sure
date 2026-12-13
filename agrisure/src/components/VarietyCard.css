@@ -1,0 +1,96 @@
+.variety-card {
+  background: white;
+  border: 1px solid #e5ebe3;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.variety-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.variety-card-image {
+  height: 210px;
+  overflow: hidden;
+}
+
+.variety-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.variety-card-content {
+  padding: 22px;
+}
+
+.variety-season {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.variety-card-content h3 {
+  color: #1b4332;
+  font-size: 1.4rem;
+  margin: 15px 0 10px;
+}
+
+.variety-description {
+  color: #64756a;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.variety-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.variety-info div {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #52665a;
+  font-size: 0.9rem;
+}
+
+.variety-info svg {
+  color: #388e3c;
+  flex-shrink: 0;
+}
+
+.variety-soil {
+  border-top: 1px solid #edf0eb;
+  padding-top: 15px;
+  margin-bottom: 18px;
+  color: #52665a;
+}
+
+.variety-soil strong {
+  color: #1b4332;
+}
+
+.variety-soil p {
+  margin-top: 6px;
+}
+
+.variety-details-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.variety-details-link:hover {
+  color: #1b4332;
+}

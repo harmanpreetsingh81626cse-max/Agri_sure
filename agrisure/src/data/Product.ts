@@ -18,7 +18,7 @@ export const products: Product[] = [
       "Follow the registered product label.",
       "Avoid contamination of water sources."
     ],
-    image: "/images/insecticide.jpg"
+    image: "https://dujjhct8zer0r.cloudfront.net/media/prod_image/1506c2fd0f618fe09e11a0ba27aeeb09-03-20-25-15-42-31.webp"
   },
 
   {
@@ -35,7 +35,7 @@ export const products: Product[] = [
       "Wear appropriate protective equipment.",
       "Follow the registered product label."
     ],
-    image: "/images/herbicide.jpg"
+    image: "https://static.scientificamerican.com/sciam/cache/file/F6C02647-4B66-41FD-978DF41814785D05_source.jpg"
   },
 
   {
@@ -52,6 +52,6 @@ export const products: Product[] = [
       "Wear appropriate protective equipment.",
       "Follow the registered product label."
     ],
-    image: "/images/fungicide.jpg"
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoa2wdYK5A6TLbpSmYNY9er-158kE94wPYOIdlUDDfmw&s=10"
   }
 ];

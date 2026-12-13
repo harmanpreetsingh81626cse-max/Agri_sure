@@ -6,6 +6,9 @@ export interface Variety {
   scientificName: string;
   description: string;
 
+  expectedYield: string;
+  averageYield: string;
+
   image: string;
 
   duration: string;
@@ -13,8 +16,9 @@ export interface Variety {
 
   suitableSoil: string[];
   waterRequirement: string;
-  averageYield: string;
 
   diseaseResistance: string[];
   specialFeatures: string[];
+
+  source: string;
 }

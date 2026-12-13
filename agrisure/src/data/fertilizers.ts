@@ -9,7 +9,7 @@ export const fertilizers: Fertilizer[] = [
       "A concentrated nitrogen fertilizer used to support vegetative growth in crops.",
     nutrients: ["Nitrogen"],
     suitableCrops: ["Wheat", "Rice", "Maize"],
-    image: "https://images.unsplash.com/photo-1589923188900-85dae523342b",
+    image: "https://media.bighaat.com/kvplus/articles/5dba6981-2b78-4d6c-ae35-34c4cb3cbd1b.png?w=3840&q=80&format=webp&compress=true",
   },
 
   {
@@ -20,7 +20,7 @@ export const fertilizers: Fertilizer[] = [
       "Diammonium phosphate supplies nitrogen and phosphorus to support early crop development.",
     nutrients: ["Nitrogen", "Phosphorus"],
     suitableCrops: ["Wheat", "Rice", "Mustard"],
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+    image: "https://muktigreen.in/storage/app/public/product/2023-01-31-63d900bea7605.png",
   },
 
   {
@@ -31,6 +31,6 @@ export const fertilizers: Fertilizer[] = [
       "Muriate of Potash is a potassium fertilizer used to supply potassium to crops.",
     nutrients: ["Potassium"],
     suitableCrops: ["Wheat", "Rice", "Maize"],
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpjA3-QivJ3ohxi3whhgDqg0mA_CfNefdPPAyHlc3MRw5OSRoVqEPPwB0&s=10",
   },
 ];

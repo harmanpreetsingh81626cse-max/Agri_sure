@@ -1,0 +1,227 @@
+.variety-details-page {
+  min-height: 100vh;
+  background: #f8faf7;
+  padding: 40px 20px 70px;
+}
+
+.variety-details-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Back Navigation */
+
+.variety-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.variety-back-link:hover {
+  color: #1b4332;
+}
+
+/* Hero Section */
+
+.variety-details-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.variety-details-image {
+  height: 380px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.variety-details-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.variety-details-heading h1 {
+  color: #1b4332;
+  font-size: 2.8rem;
+  margin: 18px 0 5px;
+}
+
+.variety-season-badge {
+  display: inline-block;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.variety-scientific-name {
+  font-style: italic;
+  color: #718078;
+  margin-bottom: 20px;
+}
+
+.variety-full-description {
+  color: #52665a;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+/* Quick Information */
+
+.variety-quick-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.variety-quick-info div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #388e3c;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Growing Information */
+
+.variety-info-section {
+  margin-top: 50px;
+}
+
+.variety-info-section h2 {
+  color: #1b4332;
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+}
+
+.variety-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.variety-info-box {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  border: 1px solid #e5ebe3;
+}
+
+.variety-info-box svg {
+  color: #388e3c;
+  width: 25px;
+  height: 25px;
+  margin-bottom: 12px;
+}
+
+.variety-info-box h3 {
+  color: #1b4332;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+}
+
+.variety-info-box p {
+  color: #64756a;
+  line-height: 1.6;
+}
+
+/* Other Detail Sections */
+
+.variety-detail-section {
+  margin-top: 40px;
+  background: white;
+  padding: 28px;
+  border-radius: 13px;
+  border: 1px solid #e5ebe3;
+}
+
+.variety-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.variety-section-heading svg {
+  color: #388e3c;
+}
+
+.variety-section-heading h2 {
+  color: #1b4332;
+  font-size: 1.5rem;
+}
+
+.variety-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.variety-tags span {
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 10px 17px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+}
+
+.variety-list {
+  padding-left: 22px;
+  color: #52665a;
+  line-height: 2;
+}
+
+/* Source */
+
+.variety-source {
+  margin-top: 35px;
+  padding: 25px;
+  background: #edf5eb;
+  border-left: 4px solid #388e3c;
+  border-radius: 8px;
+}
+
+.variety-source h3 {
+  color: #1b4332;
+  margin-bottom: 10px;
+}
+
+.variety-source p {
+  color: #64756a;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+  .variety-details-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .variety-details-image {
+    height: 280px;
+  }
+
+  .variety-details-heading h1 {
+    font-size: 2.2rem;
+  }
+
+  .variety-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

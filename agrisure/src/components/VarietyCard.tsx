@@ -1,93 +1,67 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, Clock, Droplets, Sprout } from "lucide-react";
+
+import type { Variety } from "../types/Variety";
+
+import "./VarietyCard.css";
 
 interface VarietyCardProps {
-  cropId: string;
-  id: string;
-  name: string;
-  duration: string;
-  yield: string;
-  sowingMonths?: string[];
-  harvestMonths?: string[];
+  variety: Variety;
 }
 
-function VarietyCard({
-  cropId,
-  id,
-  name,
-  duration,
-  yield: cropYield,
-  sowingMonths,
-  harvestMonths
-}: VarietyCardProps) {
+function VarietyCard({ variety }: VarietyCardProps) {
   return (
-    <article className="variety-card">
+    <div className="variety-card">
 
-      <div className="variety-header">
+      <div className="variety-card-image">
+        <img src={variety.image} alt={variety.name} />
+      </div>
 
-        <span className="variety-icon">
-          🌱
+      <div className="variety-card-content">
+
+        <span className="variety-season">
+          {variety.season}
         </span>
 
-        <h3>{name}</h3>
+        <h3>{variety.name}</h3>
 
-      </div>
+        <p className="variety-description">
+          {variety.description}
+        </p>
 
-      <div className="variety-information">
+        <div className="variety-info">
 
-        <div className="info-row">
+          <div>
+            <Clock size={17} />
+            <span>{variety.duration}</span>
+          </div>
 
-          <span>Duration</span>
+          <div>
+            <Droplets size={17} />
+            <span>{variety.waterRequirement}</span>
+          </div>
 
-          <strong>
-            {duration}
-          </strong>
+          <div>
+            <Sprout size={17} />
+            <span>{variety.expectedYield}</span>
+          </div>
 
         </div>
 
-        <div className="info-row">
-
-          <span>Expected Yield</span>
-
-          <strong>
-            {cropYield}
-          </strong>
-
+        <div className="variety-soil">
+          <strong>Suitable Soil:</strong>
+          <p>{variety.suitableSoil.join(", ")}</p>
         </div>
 
-        {sowingMonths && (
-          <div className="info-row">
-
-            <span>Sowing</span>
-
-            <strong>
-              {sowingMonths.join(", ")}
-            </strong>
-
-          </div>
-        )}
-
-        {harvestMonths && (
-          <div className="info-row">
-
-            <span>Harvest</span>
-
-            <strong>
-              {harvestMonths.join(", ")}
-            </strong>
-
-          </div>
-        )}
+        <Link
+          to={`/varieties/${variety.id}`}
+          className="variety-details-link"
+        >
+          View Full Details <ArrowRight size={17} />
+        </Link>
 
       </div>
-
-      <Link
-        to={`/crops/${cropId}/${id}`}
-        className="card-button secondary-button"
-      >
-        View Variety →
-      </Link>
-
-    </article>
+    </div>
   );
 }
 

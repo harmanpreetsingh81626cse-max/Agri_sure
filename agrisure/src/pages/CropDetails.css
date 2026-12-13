@@ -1,0 +1,73 @@
+.crop-details-page {
+  min-height: 100vh;
+  background: #f8faf7;
+  padding: 40px 20px 70px;
+}
+
+.crop-details-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.crop-details-header {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.crop-details-header h1 {
+  color: #1b4332;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.crop-details-header p {
+  color: #64756a;
+  max-width: 700px;
+  margin: 0 auto 15px;
+  line-height: 1.7;
+}
+
+.crop-details-header span {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.varieties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.no-varieties {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+  color: #64756a;
+}
+
+@media (max-width: 900px) {
+  .varieties-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .varieties-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .crop-details-header h1 {
+    font-size: 2rem;
+  }
+}
